@@ -48,7 +48,7 @@ body.dark .bname{color:var(--ink)}
 .lead{font-size:.95rem;opacity:.92;max-width:32ch;margin-bottom:16px}
 .hero-art{font-size:4rem;margin:14px 0 4px;display:flex;gap:12px;justify-content:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 18px;font-weight:800;font-size:1rem;text-decoration:none;text-align:center;margin-top:10px}
-.btn-blue{background:var(--blue);color:var(--navy)}
+.btn-blue{background:var(--blue);color:var(--navy)}ni
 .btn-green{background:var(--green);color:#fff}
 .btn-block{width:100%}
 .dots{display:flex;gap:7px;align-items:center;justify-content:center;margin-top:14px;color:#fff;font-size:1.1rem}
@@ -178,36 +178,25 @@ footer a{color:var(--muted)}
 <nav class="bottom" aria-label="Navigation principale">
   <a href="#/" data-nav="home"><span class="e">🏠</span>Accueil</a>
   <a href="#/categories" data-nav="categories"><span class="e">🔲</span>Catégories</a>
-  <a href="#/recherche" data-nav="recherche"><span class="e">🔍</span>Recherche</a>
-  <a href="#/panier" data-nav="panier"><span class="e">🛒</span>Panier<span class="badge" data-count>0</span></a>
-  <a href="#/contact" data-nav="contact"><span class="e">📞</span>Contact</a>
-</nav>
-
-<a class="wa-fab" id="wa-fab" href="#" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">💬</a>
-<div id="toast" role="status" aria-live="polite"></div>
-
-<script>
-/* ============ À PERSONNALISER ============ */
-// Numéro WhatsApp : indicatif 225 + numéro complet, sans + ni espaces.
-// ATTENTION : 55061653 n'a que 8 chiffres ; vérifiez le numéro complet.
-const WA_NUMBER = "22555061653";
-const SHOP_NAME = "FATOU SALON";
-
-// Pour une vraie photo : mettez le lien dans image (ex. "https://…/tresses.jpg").
-const PRODUCTS = [
-  { id:1,  name:"Tresses Braids Élégantes", cat:"Tresses",      price:12000, old:15000, pct:20, emoji:"🧶", bg:"#f6dbe0", image:"" },
-  { id:2,  name:"Perruque Brésilienne",     cat:"Perruques",    price:15000, old:20000, pct:25, emoji:"👩‍🦱", bg:"#e7e0f4", image:"" },
-  { id:3,  name:"Coiffure Enfant",          cat:"Coupe Femme",  price:10000, old:14000, pct:30, emoji:"🧒", bg:"#fbeccb", image:"" },
-  { id:4,  name:"Maquillage + Coiffure",    cat:"Maquillage",   price:18000, old:21000, pct:15, emoji:"💄", bg:"#f6dbe0", image:"" },
-  { id:5,  name:"Coupe Femme Moderne",      cat:"Coupe Femme",  price:8000,  old:null,  pct:0,  emoji:"✂️", bg:"#dbe7f7", image:"" },
-  { id:6,  name:"Coupe Homme Dégradé",      cat:"Coupe Homme",  price:5000,  old:6000,  pct:17, emoji:"💈", bg:"#dbe7f7", image:"" },
-  { id:7,  name:"Box Braids Longues",       cat:"Tresses",      price:25000, old:null,  pct:0,  emoji:"🧶", bg:"#f6dbe0", image:"" },
-  { id:8,  name:"Perruque Lace Frontal",    cat:"Perruques",    price:35000, old:40000, pct:13, emoji:"👩‍🦱", bg:"#e7e0f4", image:"" },
-  { id:9,  name:"Maquillage Soirée",        cat:"Maquillage",   price:12000, old:null,  pct:0,  emoji:"💄", bg:"#f6dbe0", image:"" },
-  { id:10, name:"Soin Capillaire",          cat:"Coupe Femme",  price:9000,  old:null,  pct:0,  emoji:"🧴", bg:"#dff3ea", image:"" },
-  { id:11, name:"Coupe Homme & Barbe",      cat:"Coupe Homme",  price:7000,  old:null,  pct:0,  emoji:"🧔", bg:"#dbe7f7", image:"" },
-  { id:12, name:"Brushing Express",         cat:"Coupe Femme",  price:6000,  old:7000,  pct:14, emoji:"💇‍♀️", bg:"#ece3f7", image:"" }
+  <a href="#/recherche" data-nav
 ];
+const produits = [
+  {id:1,nom:"Robe Longue Fleurie Blanche",prix:15000,image:"images/robe-longue-fleurie-blanche.jpg",categorie:"Robes"},
+  {id:2,nom:"Ensemble Alo Rouge",prix:12000,image:"images/ensemble-alo-rouge.jpg",categorie:"Ensembles"},
+  {id:3,nom:"Combinaison Satin Terracotta",prix:18000,image:"images/combinaison-satin-terracotta.jpg",categorie:"Combinaisons"},
+  {id:4,nom:"Ensemble Tailleur Blanc",prix:20000,image:"images/ensemble-tailleur-blanc.jpg",categorie:"Ensembles"},
+  {id:5,nom:"Robe Caftan Orange et Crème",prix:17000,image:"images/robe-caftan-orange-creme.jpg",categorie:"Robes"},
+  {id:6,nom:"Robe Longue Fleurie Bleu Marine",prix:15000,image:"images/robe-longue-fleurie-bleu-marine.jpg",categorie:"Robes"},
+  {id:7,nom:"Ensemble Alo Noir",prix:12000,image:"images/ensemble-alo-noir.jpg",categorie:"Ensembles"},
+  {id:8,nom:"Combinaison Satin Marron",prix:18000,image:"images/combinaison-satin-marron.jpg",categorie:"Combinaisons"},
+  {id:9,nom:"Combinaison Satin Vert Sauge",prix:18000,image:"images/combinaison-satin-vert-sauge.jpg",categorie:"Combinaisons"},
+  {id:10,nom:"Ensemble Tailleur Terracotta",prix:20000,image:"images/ensemble-tailleur-terracotta.jpg",categorie:"Ensembles"}
+];
+
+function afficherPrix(prix) {
+  return new Intl.NumberFormat("fr-FR").format(prix) + " FCFA";
+}
+
 const CATEGORIES = [
   { name:"Tresses",     emoji:"🧶" },
   { name:"Perruques",   emoji:"👩‍🦱" },
